@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { addEdge, applyNodeChanges, applyEdgeChanges } from 'reactflow';
-import { v4 as uuid } from '../utils/uuid';
+import { uuid } from '../utils/uuid';
 
 /**
  * useWorkflowStore — central state for the canvas.
