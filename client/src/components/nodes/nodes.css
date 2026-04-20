@@ -1,0 +1,130 @@
+/* ─── Base styles shared by all custom nodes ─── */
+.node-wrapper {
+  position: relative;
+  min-width: 180px;
+  max-width: 220px;
+  border-radius: 12px;
+  border: 1.5px solid transparent;
+  background: var(--base);
+  transition: box-shadow var(--ease-mid), border-color var(--ease-mid), transform var(--ease-fast);
+  cursor: pointer;
+}
+
+.node-wrapper:hover {
+  transform: translateY(-2px);
+}
+
+.node-wrapper.selected {
+  box-shadow: 0 0 0 2px var(--accent), 0 8px 24px rgba(99, 102, 241, 0.25);
+}
+
+.node-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 11px 11px 0 0;
+}
+
+.node-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.node-title {
+  font-size: 13px;
+  font-weight: 600;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.node-body {
+  padding: 8px 14px 12px;
+  font-size: 11.5px;
+  color: var(--subtext0);
+  line-height: 1.5;
+}
+
+.node-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin-top: 4px;
+}
+
+/* ─── Validation error indicator ─── */
+.node-error-dot {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 12px;
+  height: 12px;
+  background: var(--red);
+  border-radius: 50%;
+  border: 2px solid var(--base);
+  animation: pulse-ring 2s infinite;
+}
+
+/* ─── Node type-specific colors ─── */
+
+/* Start Node */
+.node-start {
+  border-color: rgba(166, 227, 161, 0.35);
+  box-shadow: 0 2px 12px rgba(166, 227, 161, 0.12);
+}
+.node-start .node-header { background: linear-gradient(135deg, rgba(166, 227, 161, 0.15), rgba(166, 227, 161, 0.05)); }
+.node-start .node-icon { background: rgba(166, 227, 161, 0.15); color: var(--green); }
+.node-start .node-title { color: var(--green); }
+.node-start.selected { box-shadow: 0 0 0 2px var(--green), 0 8px 24px rgba(166, 227, 161, 0.2); }
+
+/* Task Node */
+.node-task {
+  border-color: rgba(137, 180, 250, 0.35);
+  box-shadow: 0 2px 12px rgba(137, 180, 250, 0.12);
+}
+.node-task .node-header { background: linear-gradient(135deg, rgba(137, 180, 250, 0.15), rgba(137, 180, 250, 0.05)); }
+.node-task .node-icon { background: rgba(137, 180, 250, 0.15); color: var(--blue); }
+.node-task .node-title { color: var(--blue); }
+.node-task.selected { box-shadow: 0 0 0 2px var(--blue), 0 8px 24px rgba(137, 180, 250, 0.2); }
+
+/* Approval Node */
+.node-approval {
+  border-color: rgba(249, 226, 175, 0.35);
+  box-shadow: 0 2px 12px rgba(249, 226, 175, 0.12);
+}
+.node-approval .node-header { background: linear-gradient(135deg, rgba(249, 226, 175, 0.15), rgba(249, 226, 175, 0.05)); }
+.node-approval .node-icon { background: rgba(249, 226, 175, 0.15); color: var(--yellow); }
+.node-approval .node-title { color: var(--yellow); }
+.node-approval.selected { box-shadow: 0 0 0 2px var(--yellow), 0 8px 24px rgba(249, 226, 175, 0.2); }
+
+/* Automated Step Node */
+.node-automated {
+  border-color: rgba(203, 166, 247, 0.35);
+  box-shadow: 0 2px 12px rgba(203, 166, 247, 0.12);
+}
+.node-automated .node-header { background: linear-gradient(135deg, rgba(203, 166, 247, 0.15), rgba(203, 166, 247, 0.05)); }
+.node-automated .node-icon { background: rgba(203, 166, 247, 0.15); color: var(--mauve); }
+.node-automated .node-title { color: var(--mauve); }
+.node-automated.selected { box-shadow: 0 0 0 2px var(--mauve), 0 8px 24px rgba(203, 166, 247, 0.2); }
+
+/* End Node */
+.node-end {
+  border-color: rgba(243, 139, 168, 0.35);
+  box-shadow: 0 2px 12px rgba(243, 139, 168, 0.12);
+}
+.node-end .node-header { background: linear-gradient(135deg, rgba(243, 139, 168, 0.15), rgba(243, 139, 168, 0.05)); }
+.node-end .node-icon { background: rgba(243, 139, 168, 0.15); color: var(--red); }
+.node-end .node-title { color: var(--red); }
+.node-end.selected { box-shadow: 0 0 0 2px var(--red), 0 8px 24px rgba(243, 139, 168, 0.2); }

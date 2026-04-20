@@ -1,0 +1,151 @@
+.sidebar {
+  width: 240px;
+  height: 100%;
+  background: var(--mantle);
+  border-right: 1px solid var(--surface0);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+}
+
+.sidebar-brand-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.sidebar-brand-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.sidebar-brand-sub {
+  font-size: 10px;
+  color: var(--overlay0);
+  margin-top: 1px;
+}
+
+.sidebar-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 0;
+}
+
+.sidebar-section { border-bottom: 1px solid var(--surface0); }
+.sidebar-section:last-child { border-bottom: none; }
+
+.sidebar-section-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--subtext0);
+  transition: color var(--ease-fast), background var(--ease-fast);
+  user-select: none;
+}
+.sidebar-section-header:hover {
+  color: var(--text);
+  background: var(--surface0);
+}
+
+.sidebar-section-body {
+  padding: 8px 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sidebar-hint {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--overlay1);
+  padding: 2px 4px 6px;
+}
+
+/* ─── Draggable Node Card ─── */
+.sidebar-node-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: var(--r-md);
+  background: var(--base);
+  border: 1.5px solid var(--surface0);
+  cursor: grab;
+  transition: all var(--ease-mid);
+  user-select: none;
+}
+.sidebar-node-card:hover {
+  border-color: var(--surface2);
+  background: var(--surface0);
+  transform: translateX(2px);
+  box-shadow: var(--shadow-sm);
+}
+.sidebar-node-card.dragging {
+  opacity: 0.5;
+  cursor: grabbing;
+}
+
+.snc-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.snc-content { flex: 1; min-width: 0; }
+.snc-label { font-size: 12.5px; font-weight: 600; color: var(--text); }
+.snc-desc { font-size: 10px; color: var(--overlay1); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.snc-drag-hint {
+  font-size: 14px;
+  color: var(--surface2);
+  letter-spacing: 1px;
+  flex-shrink: 0;
+}
+
+/* ─── Template Cards ─── */
+.sidebar-template-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--r-md);
+  background: var(--base);
+  border: 1px solid var(--surface0);
+  cursor: pointer;
+  transition: all var(--ease-fast);
+}
+.sidebar-template-card:hover {
+  border-color: var(--accent);
+  background: rgba(99, 102, 241, 0.06);
+}
+
+.sbt-emoji { font-size: 18px; flex-shrink: 0; line-height: 1; margin-top: 1px; }
+.sbt-name { font-size: 12px; font-weight: 600; color: var(--text); }
+.sbt-desc { font-size: 10px; color: var(--overlay1); margin-top: 2px; }

@@ -1,0 +1,14 @@
+{
+  "name": "hr-workflow-designer",
+  "version": "1.0.0",
+  "description": "MERN stack HR Workflow Designer — Tredence Case Study",
+  "scripts": {
+    "install:all": "npm install --prefix server && npm install --prefix client",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "seed": "npm run seed --prefix server",
+    "start:server": "npm start --prefix server",
+    "build:client": "npm run build --prefix client"
+  },
+  "private": true
+}

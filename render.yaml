@@ -1,0 +1,19 @@
+# render.yaml — Deploy the Express server on Render.com
+# Docs: https://render.com/docs/render-yaml-spec
+
+services:
+  - type: web
+    name: hr-workflow-api
+    env: node
+    buildCommand: npm install
+    startCommand: npm start
+    rootDir: server
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false          # Set manually in Render dashboard (Atlas connection string)
+      - key: CLIENT_URL
+        sync: false          # Set to your Vercel frontend URL
+      - key: PORT
+        value: 5000
